@@ -16,7 +16,7 @@ pip install penman
 
 We use the penman package to load the AMR corpus (let's say its location is stored in the variable `little_prince_path`):
 
-```
+```python
 from penman import load
 
 amrs = load(little_prince_path)
@@ -28,22 +28,22 @@ This gives us a list of all the AMRs in the corpus, over which we can now iterat
 
 First, we make a `PickleBuilder` object (you can find that class [here](https://github.com/jgroschwitz/vulcan/blob/main/vulcan/pickle_builder/pickle_builder.py)). We want to visualize graphs and sentences, and let us simply title them "Graph" and "Sentence". We need to specify what format they are in, choosing an option from [this list](https://github.com/jgroschwitz/vulcan/blob/main/vulcan/data_handling/format_names.py). VULCAN supports the `penman` `Graph` object with the format name "graph". Our sentences will just be (untokenized) strings, so we can use the "string" format name that applies simple tokenization based on whitespace. We pass all this information to the `PickleBuilder` constructor, using a dictionary that maps our object names/titles to their format name:
 
-```
+```python
 pb = PickleBuilder({"Graph": "graph", "Sentence": "string"})
 ```
 
 We now iterate over the corpus, adding instances to the `PickleBuilder` as we go:
 
-```
+```python
 for amr in amrs:
     sentence = amr.metadata["snt"]
     pb.add_instance_by_name("Graph", amr)
     pb.add_instance_by_name("Sentence", sentence)
 ```
 
-Finally, we write the data to a pickle file (assuming the file path is in a variable `output_path`):
+Finally, we write the data to a pickle file (assuming the file path is in the variable `output_path`):
 
-```
+```python
 pb.write(output_path)
 ```
 
@@ -51,7 +51,7 @@ pb.write(output_path)
 
 Using the above code, we can write the following script converting the AMR corpus into a pickle file:
 
-```
+```python
 import sys
 
 from penman import load
@@ -83,7 +83,7 @@ Try it yourself! You can also find the above code in the VULCAN repo, [here](htt
 
 You might want to store the data in a JSON file instead of a pickle file, for example because JSON files are (to some extent) human-readable. For JSON, we need to convert everything into strings first, which the following code does:
 
-```
+```python
 import sys
 
 from penman import load, encode
